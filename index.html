@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Energy Consumption Test</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{font-family:Arial;background:#f2f2f2;text-align:center;}
+#box{width:1000px;margin:auto;background:white;padding:20px;border-radius:10px;}
+.option{display:block;margin:8px;text-align:left;font-size:16px;}
+button{padding:10px 20px;margin:10px;}
+canvas{max-width:600px;margin:20px auto;}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+
+<h2>Data Interpretation - Energy Consumption (1992)</h2>
+
+<p><b>Directions:</b> Study the pie chart carefully and answer the questions.</p>
+
+<!-- PIE CHART -->
+<canvas id="chart"></canvas>
+
+<form id="quizForm">
+
+<div class="q">
+<p><b>1.</b> The energy consumed for other purposes is approximately what percentage of total energy consumed for the other four major uses in 1992?</p>
+<label class="option"><input type="radio" name="q1" value="5%"> 5%</label>
+<label class="option"><input type="radio" name="q1" value="6%"> 6%</label>
+<label class="option"><input type="radio" name="q1" value="20%"> 20%</label>
+<label class="option"><input type="radio" name="q1" value="33%"> 33%</label>
+<label class="option"><input type="radio" name="q1" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>2.</b> What is difference between energy used for domestic purposes and other purposes in 1992?</p>
+<label class="option"><input type="radio" name="q2" value="35.33"> 35.33 million tonnes</label>
+<label class="option"><input type="radio" name="q2" value="41.67"> 41.67 million tonnes</label>
+<label class="option"><input type="radio" name="q2" value="52.75"> 52.75 million tonnes</label>
+<label class="option"><input type="radio" name="q2" value="Cant"> Can’t be determined</label>
+<label class="option"><input type="radio" name="q2" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>3.</b> The difference between fuel consumption of Industry and Transport was?</p>
+<label class="option"><input type="radio" name="q3" value="30"> 30 million tonnes</label>
+<label class="option"><input type="radio" name="q3" value="45"> 45 million tonnes</label>
+<label class="option"><input type="radio" name="q3" value="50"> 50 million tonnes</label>
+<label class="option"><input type="radio" name="q3" value="57"> 57 million tonnes</label>
+<label class="option"><input type="radio" name="q3" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>4.</b> If electricity requirement were 350 million tonnes, additional energy required would be?</p>
+<label class="option"><input type="radio" name="q4" value="600"> 600 million tonnes</label>
+<label class="option"><input type="radio" name="q4" value="1200"> 1200 million tonnes</label>
+<label class="option"><input type="radio" name="q4" value="1810"> 1810 million tonnes</label>
+<label class="option"><input type="radio" name="q4" value="2100"> 2100 million tonnes</label>
+<label class="option"><input type="radio" name="q4" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>5.</b> If 1 tonne coal = 3/4 tonne oil, oil required in industry?</p>
+<label class="option"><input type="radio" name="q5" value="132.6"> 132.6 million tonnes</label>
+<label class="option"><input type="radio" name="q5" value="134.6"> 134.6 million tonnes</label>
+<label class="option"><input type="radio" name="q5" value="126"> 126 million tonnes</label>
+<label class="option"><input type="radio" name="q5" value="122.6"> 122.6 million tonnes</label>
+<label class="option"><input type="radio" name="q5" value="None"> None of these</label>
+</div>
+
+<br>
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+// PIE CHART DATA (EDIT if needed)
+new Chart(document.getElementById("chart"), {
+type: "pie",
+data: {
+labels: ["Domestic", "Transport", "Industry", "Electricity", "Others"],
+datasets: [{
+data: [25, 20, 30, 15, 10],  // % distribution (adjust if needed)
+backgroundColor: ["#4e79a7","#f28e2c","#e15759","#76b7b2","#59a14f"]
+}]
+}
+});
+
+// ANSWERS (you can modify based on actual data)
+const answers = {
+q1: "None",
+q2: "None",
+q3: "None",
+q4: "None",
+q5: "None"
+};
+
+function submitQuiz(){
+let score = 0;
+for(let q in answers){
+let val = document.querySelector(`input[name=${q}]:checked`);
+if(val && val.value === answers[q]) score++;
+}
+document.body.innerHTML = `<h2>Test Submitted</h2><h3>Your Score: ${score}/5</h3>`;
+}
+
+</script>
+
+</body>
+</html>
